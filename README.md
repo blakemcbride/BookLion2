@@ -51,4 +51,5 @@ The build downloads everything else, including Tomcat.
 - `./bld develop` builds and runs the system locally at [http://localhost:8700](http://localhost:8700).
 - `./bld war` builds `work/BookLion.war` for deployment on Tomcat 11.
 
-The home for the code is at [https://github.com/blakemcbride/BookLion](https://github.com/blakemcbride/BookLion)
+The home for the code is at [https://github.com/blakemcbride/BookLion2](https://github.com/blakemcbride/BookLion2).
+The original GWT version is at [https://github.com/blakemcbride/BookLion](https://github.com/blakemcbride/BookLion).
