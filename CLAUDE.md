@@ -24,7 +24,7 @@ difference from the GWT behavior). `AI/ApplicationDetails.md` describes the appl
 - Screens come in two versions: `src/main/frontend/screens/` for computers and tablets, and
   `src/main/frontend/mobile/` for phones (picked in `routes.js`; see "Phones" in
   `AI/ApplicationDetails.md`). A change to a screen usually needs both; check phones at 390×844.
-- Git repository, branch `master` (no remote). `.gitignore` keeps out `application.ini`, `tomcat/`,
+- Git repository, branch `master`, remote https://github.com/blakemcbride/BookLion2 (public). `.gitignore` keeps out `application.ini`, `tomcat/`,
   `work/` and `schema/old.db.sql.gz` (an old dump with user emails and password hashes).
 
 ## Commands
