@@ -21,6 +21,8 @@ notes on all books.
 The system also tracks the chapter with which each note is associated.  This way, other
 users can limit what they see and avoid unwanted spoilers.
 
+BookLion works on computers, tablets and phones.  Phones get their own set of screens.
+
 ### Technology
 
 BookLion is written on KISS, my open-source, full-stack web development framework.
