@@ -1,0 +1,41 @@
+<div>
+
+    <!--
+        The phone layout of Email / Login.  It runs the computer version's code
+        (screens/EmailLogin/EmailLogin.js), so every id must match screens/EmailLogin/EmailLogin.html.
+    -->
+
+    <h2 style="margin-bottom: 14px;">Email / Login</h2>
+
+    <div class="m-small" style="line-height: 1.5;">
+        <p style="margin-top: 0;">In BookLion, your email address and your login ID are the same.  In order to change your email address you
+            must first enter your old (current) password and the new email address.</p>
+        <p>BookLion will send an email to the new email address with a NEW machine generated password that will work
+            with your new address.</p>
+        <p>Once you successfully login with your new email address and the machine generated password, you can then
+            change your password to anything you like.</p>
+        <p>Your original email address and password will continue to work until the new email address has been
+            activated.</p>
+    </div>
+
+    <form id="el-form" autocomplete="on">
+        <div class="m-card m-form">
+            <span class="m-label">Old Email / Login</span>
+            <text-label id="el-old-email" style="overflow-wrap: anywhere;"></text-label>
+
+            <span class="m-label">Old Password</span>
+            <text-input id="el-old-password" style="width: 600px;" password autocomplete="current-password" required></text-input>
+
+            <span class="m-label">New Email / Login</span>
+            <text-input id="el-new-email1" style="width: 600px;" maxlength="80" required></text-input>
+
+            <span class="m-label">New Email / Login (re-enter)</span>
+            <text-input id="el-new-email2" style="width: 600px;" maxlength="80" required></text-input>
+        </div>
+    </form>
+
+    <div class="m-buttons" style="margin-top: 20px;">
+        <push-button id="el-save" class="m-btn m-btn-primary">Save Changes</push-button>
+    </div>
+
+</div>

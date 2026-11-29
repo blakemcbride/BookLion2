@@ -1,0 +1,50 @@
+<div>
+
+    <!-- The common layout (ids es-*) is driven by entityScreen.js; styles are in booklion.css. -->
+    <div class="es-layout">
+
+        <div class="es-left">
+            <div class="es-toolbar">
+                <h3>Locations</h3>
+                <push-button id="es-add">Add Location</push-button>
+                <push-button id="es-edit">Edit Location</push-button>
+                <push-button id="es-delete">Delete Location</push-button>
+            </div>
+            <div id="es-grid"></div>
+            <text-label id="es-limit-note" style="margin-top: 6px;"></text-label>
+        </div>
+
+        <div class="es-right">
+            <div class="es-toolbar">
+                <span id="es-note-tools">
+                    <drop-down id="es-chapter" style="width: 250px;"></drop-down>
+                    <push-button id="es-prev">Previous</push-button>
+                    <push-button id="es-next">Next</push-button>
+                </span>
+                <push-button id="es-note-edit">Edit</push-button>
+                <push-button id="es-note-save">Save</push-button>
+                <push-button id="es-note-undo">Undo</push-button>
+            </div>
+            <textbox-input id="es-note"></textbox-input>
+        </div>
+
+    </div>
+
+    <popup id="lp-popup" height="150px" width="440px">
+        <popup-title><text-label id="lp-title">Location</text-label></popup-title>
+        <popup-body>
+            <div class="es-form">
+                <span>Location Name:</span>
+                <text-input id="lp-name" style="width: 230px;" maxlength="60" required></text-input>
+
+                <span>Chapter first appeared in:</span>
+                <drop-down id="lp-chapter" style="width: 230px;"></drop-down>
+            </div>
+            <div class="es-buttons">
+                <push-button id="lp-ok">OK</push-button>
+                <push-button id="lp-cancel">Cancel</push-button>
+            </div>
+        </popup-body>
+    </popup>
+
+</div>

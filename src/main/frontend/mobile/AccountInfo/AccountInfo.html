@@ -1,0 +1,51 @@
+<div>
+
+    <!--
+        The phone layout of Account Info.  It runs the computer version's code
+        (screens/AccountInfo/AccountInfo.js), so every id must match screens/AccountInfo/AccountInfo.html.
+    -->
+
+    <h2 style="margin-bottom: 14px;">Account Info</h2>
+
+    <form id="ai-form" autocomplete="on">
+        <div class="m-card m-form">
+            <span class="m-label">First name</span>
+            <text-input id="ai-fname" style="width: 600px;" maxlength="20" required></text-input>
+
+            <span class="m-label">Last name</span>
+            <text-input id="ai-lname" style="width: 600px;" maxlength="20" required></text-input>
+
+            <span class="m-label">Email (login)</span>
+            <text-label id="ai-email" style="overflow-wrap: anywhere;"></text-label>
+
+            <span class="m-label">Birth Date</span>
+            <date-input id="ai-birth-date" style="width: 150px;"></date-input>
+
+            <span class="m-label">Sex</span>
+            <div class="m-radios">
+                <radio-button group="ai-sex" id="ai-sex-m" value="M">Male</radio-button>
+                <radio-button group="ai-sex" id="ai-sex-f" value="F">Female</radio-button>
+                <radio-button group="ai-sex" id="ai-sex-u" value="U">Unspecified</radio-button>
+            </div>
+        </div>
+
+        <div class="m-section-title" style="margin-top: 22px;">Change password</div>
+        <div class="m-card m-form">
+            <div class="m-small m-muted">Only fill these in to change your password.</div>
+
+            <span class="m-label">Old password</span>
+            <text-input id="ai-old-password" style="width: 600px;" password autocomplete="current-password"></text-input>
+
+            <span class="m-label">New password</span>
+            <text-input id="ai-new-password1" style="width: 600px;" password autocomplete="new-password"></text-input>
+
+            <span class="m-label">New password (re-enter)</span>
+            <text-input id="ai-new-password2" style="width: 600px;" password autocomplete="new-password"></text-input>
+        </div>
+    </form>
+
+    <div class="m-buttons" style="margin-top: 20px;">
+        <push-button id="ai-save" class="m-btn m-btn-primary">Save Changes</push-button>
+    </div>
+
+</div>

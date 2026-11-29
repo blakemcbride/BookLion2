@@ -1,0 +1,112 @@
+<div>
+
+    <style>
+        .ch-layout {
+            display: flex;
+            gap: 24px;
+            height: calc(100vh - 250px);
+            min-height: 300px;
+        }
+
+        .ch-left {
+            display: flex;
+            flex-direction: column;
+            width: 45%;
+        }
+
+        .ch-right {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .ch-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 34px;
+            margin-bottom: 8px;
+        }
+
+        .ch-toolbar h3 {
+            margin: 0 12px 0 0;
+        }
+
+        #ch-grid {
+            flex: 1;
+        }
+
+        #ch-summary {
+            flex: 1;
+            box-sizing: border-box;
+            padding: 15px;
+            white-space: pre-wrap;
+            resize: none;
+            font-family: inherit;
+            font-size: inherit;
+        }
+
+        /* gray while read-only, as in GWT (the textbox sets an inline white background) */
+        #ch-summary[readonly] {
+            background-color: #eee !important;
+        }
+
+        .ch-grid-form {
+            display: grid;
+            grid-template-columns: 150px max-content;
+            grid-gap: 10px 8px;
+            align-items: center;
+            margin: 6px 4px;
+        }
+
+        .ch-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 14px;
+        }
+    </style>
+
+    <div class="ch-layout">
+
+        <div class="ch-left">
+            <div class="ch-toolbar">
+                <h3>Chapters</h3>
+                <push-button id="ch-add">Add Chapter</push-button>
+                <push-button id="ch-edit">Edit Chapter</push-button>
+                <push-button id="ch-delete">Delete Chapter</push-button>
+            </div>
+            <div id="ch-grid"></div>
+            <text-label id="ch-limit-note" style="margin-top: 6px;"></text-label>
+        </div>
+
+        <div class="ch-right">
+            <div class="ch-toolbar">
+                <h3>Summary</h3>
+                <push-button id="ch-sum-edit">Edit Summary</push-button>
+                <push-button id="ch-sum-save">Save Summary</push-button>
+                <push-button id="ch-sum-undo">Undo Changes</push-button>
+            </div>
+            <textbox-input id="ch-summary"></textbox-input>
+        </div>
+
+    </div>
+
+    <popup id="ch-popup" height="150px" width="400px">
+        <popup-title><text-label id="ch-popup-title">Chapter</text-label></popup-title>
+        <popup-body>
+            <div class="ch-grid-form">
+                <span>Chapter Designation:</span>
+                <text-input id="ch-designation" style="width: 120px;" maxlength="20" required></text-input>
+
+                <span>Chapter Title:</span>
+                <text-input id="ch-name" style="width: 220px;" maxlength="80"></text-input>
+            </div>
+            <div class="ch-buttons">
+                <push-button id="ch-ok">OK</push-button>
+                <push-button id="ch-cancel">Cancel</push-button>
+            </div>
+        </popup-body>
+    </popup>
+
+</div>

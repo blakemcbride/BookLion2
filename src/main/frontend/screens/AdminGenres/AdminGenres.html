@@ -1,0 +1,29 @@
+<div>
+
+    <h2 style="margin-top: 0;">Book Genre</h2>
+
+    <div class="es-toolbar">
+        <push-button id="ag-add-top">Add Top Level</push-button>
+        <push-button id="ag-add-sub">Add Sub</push-button>
+        <push-button id="ag-rename">Rename</push-button>
+        <push-button id="ag-remove">Remove</push-button>
+    </div>
+
+    <list-box id="ag-list" size="25" style="width: 420px; height: calc(100vh - 280px); min-height: 250px;"></list-box>
+
+    <popup id="gp-popup" height="160px" width="420px">
+        <popup-title><text-label id="gp-title">Genre</text-label></popup-title>
+        <popup-body>
+            <text-label id="gp-under" style="display: block; margin: 4px;"></text-label>
+            <div class="es-form" style="grid-template-columns: 60px max-content;">
+                <span>Genre:</span>
+                <text-input id="gp-name" style="width: 300px;" maxlength="80" required></text-input>
+            </div>
+            <div class="es-buttons">
+                <push-button id="gp-ok">OK</push-button>
+                <push-button id="gp-cancel">Cancel</push-button>
+            </div>
+        </popup-body>
+    </popup>
+
+</div>

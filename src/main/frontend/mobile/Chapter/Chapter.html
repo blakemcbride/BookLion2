@@ -1,0 +1,39 @@
+<div>
+
+    <div class="m-back"><push-button id="cd-back" class="m-link">&lsaquo; Chapters</push-button></div>
+
+    <h2><text-label id="cd-heading"></text-label></h2>
+
+    <div class="m-section">
+        <div class="m-title-row" style="margin-bottom: 4px;">
+            <span class="m-section-title" style="margin: 0;">Summary</span>
+            <push-button id="cd-sum-edit" class="m-link">Edit</push-button>
+        </div>
+
+        <div id="cd-view" class="m-card">
+            <text-label id="cd-summary" class="m-text" style="display: block;"></text-label>
+            <text-label id="cd-empty" class="m-text m-muted m-small" style="display: block;"></text-label>
+        </div>
+
+        <div id="cd-editor" hidden>
+            <textbox-input id="cd-summary-text" style="width: 900px; height: 50vh;"></textbox-input>
+            <div class="m-popup-buttons" style="margin-top: 10px;">
+                <push-button id="cd-sum-cancel" class="m-btn">Cancel</push-button>
+                <push-button id="cd-sum-save" class="m-btn m-btn-primary">Save Summary</push-button>
+            </div>
+        </div>
+    </div>
+
+    <div class="m-pager" style="margin-top: 18px;">
+        <push-button id="cd-prev" class="m-btn m-btn-small">&lsaquo; Previous</push-button>
+        <push-button id="cd-next" class="m-btn m-btn-small">Next &rsaquo;</push-button>
+    </div>
+
+    <div class="m-buttons" style="margin-top: 26px;">
+        <push-button id="cd-edit" class="m-btn">Edit Chapter</push-button>
+        <push-button id="cd-delete" class="m-btn">Delete Chapter</push-button>
+    </div>
+
+    <div id="chapter-edit-host"></div>
+
+</div>

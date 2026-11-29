@@ -1,0 +1,47 @@
+<div>
+
+    <style>
+        .bl-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .bl-toolbar .bl-gap {
+            width: 24px;
+        }
+
+        .bl-pager {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+        }
+    </style>
+
+    <h2 style="margin-top: 0;">Book List</h2>
+
+    <div class="bl-toolbar">
+        <push-button id="bl-enter">Go Into Selected Book</push-button>
+        <push-button id="bl-add">Add New Book</push-button>
+        <push-button id="bl-delete">Delete Book</push-button>
+        <span class="bl-gap"></span>
+        <span>Title starts with:</span>
+        <text-input id="bl-search" style="width: 200px;" maxlength="80"></text-input>
+        <push-button id="bl-search-btn">Search</push-button>
+        <push-button id="bl-show-all">Show All</push-button>
+    </div>
+
+    <div id="bl-grid" style="width: 900px; height: calc(100vh - 300px); min-height: 250px;"></div>
+
+    <div class="bl-pager">
+        <push-button id="bl-prev">&laquo; Previous</push-button>
+        <text-label id="bl-page-info"></text-label>
+        <push-button id="bl-next">Next &raquo;</push-button>
+    </div>
+
+    <div id="book-edit-host"></div>
+
+</div>

@@ -1,0 +1,116 @@
+<div>
+
+    <!--
+        The Add / Edit Book popup, with its author picker.  This is not a screen: the book list and
+        book main screens load it into a placeholder with Utils.loadPageFragment and open it with
+        BookEdit.open(book).
+    -->
+
+    <style>
+        .be-grid {
+            display: grid;
+            grid-template-columns: 120px max-content;
+            grid-gap: 9px;
+            align-items: center;
+        }
+
+        .be-grid .be-label {
+            text-align: right;
+        }
+
+        .be-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .be-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 6px;
+            margin-top: 12px;
+        }
+    </style>
+
+    <popup id="be-popup" height="515px" width="560px">
+        <popup-title><text-label id="be-title">Book</text-label></popup-title>
+        <popup-body>
+            <div class="be-grid">
+                <span class="be-label">Book Title:</span>
+                <text-input id="be-book-title" style="width: 380px;" maxlength="80" required></text-input>
+
+                <span class="be-label">Genre:</span>
+                <drop-down id="be-genre" style="width: 300px;" required></drop-down>
+
+                <span class="be-label">Author 1:</span>
+                <div class="be-row">
+                    <text-input id="be-author1" style="width: 250px;"></text-input>
+                    <push-button id="be-select1">Select</push-button>
+                </div>
+
+                <span class="be-label">Author 2:</span>
+                <div class="be-row">
+                    <text-input id="be-author2" style="width: 250px;"></text-input>
+                    <push-button id="be-select2">Select</push-button>
+                    <push-button id="be-erase2">Erase</push-button>
+                </div>
+
+                <span class="be-label">Author 3:</span>
+                <div class="be-row">
+                    <text-input id="be-author3" style="width: 250px;"></text-input>
+                    <push-button id="be-select3">Select</push-button>
+                    <push-button id="be-erase3">Erase</push-button>
+                </div>
+
+                <span class="be-label">Year Published:</span>
+                <numeric-input id="be-year" min="0" max="2100" no-comma size="6" style="width: 70px;"></numeric-input>
+            </div>
+
+            <div style="margin-top: 12px;">Book Description:</div>
+            <textbox-input id="be-description" maxlength="2000" style="width: 520px; height: 230px; margin-top: 4px;"></textbox-input>
+
+            <div class="be-buttons">
+                <push-button id="be-ok">OK</push-button>
+                <push-button id="be-cancel">Cancel</push-button>
+            </div>
+        </popup-body>
+    </popup>
+
+    <popup id="as-popup" height="440px" width="480px">
+        <popup-title>Author Selection</popup-title>
+        <popup-body>
+            <div class="be-row">
+                <span>Last (or only) name:</span>
+                <text-input id="as-lname" style="width: 200px;" maxlength="40"></text-input>
+                <push-button id="as-search">Search</push-button>
+            </div>
+            <div id="as-grid" style="height: 300px; width: 440px; margin-top: 8px;"></div>
+            <text-label id="as-more" style="font-size: 12px;"></text-label>
+            <div class="be-buttons">
+                <push-button id="as-select">Select</push-button>
+                <push-button id="as-new">New</push-button>
+                <push-button id="as-edit">Edit</push-button>
+                <push-button id="as-delete">Delete</push-button>
+                <push-button id="as-cancel">Cancel</push-button>
+            </div>
+        </popup-body>
+    </popup>
+
+    <popup id="ae-popup" height="150px" width="420px">
+        <popup-title><text-label id="ae-title">Author</text-label></popup-title>
+        <popup-body>
+            <div class="be-grid" style="grid-template-columns: 150px max-content;">
+                <span class="be-label">Last (or only) Name:</span>
+                <text-input id="ae-lname" style="width: 220px;" maxlength="40" required></text-input>
+
+                <span class="be-label">First Name, Middle:</span>
+                <text-input id="ae-fname" style="width: 220px;" maxlength="40"></text-input>
+            </div>
+            <div class="be-buttons">
+                <push-button id="ae-ok">OK</push-button>
+                <push-button id="ae-cancel">Cancel</push-button>
+            </div>
+        </popup-body>
+    </popup>
+
+</div>

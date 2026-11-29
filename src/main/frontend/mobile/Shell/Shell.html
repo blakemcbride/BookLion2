@@ -1,0 +1,67 @@
+<div class="m-app">
+
+    <!-- The phone shell: header, the current book and chapter limit, the menu, and the screen area. -->
+
+    <div class="m-header">
+        <img src="images/smalllion.png" alt="">
+        <span class="m-brand">BookLion</span>
+        <push-button id="m-menu-open" class="m-icon">&#9776;&nbsp; Menu</push-button>
+    </div>
+
+    <div id="m-book-bar" class="m-book-bar">
+        <text-label id="book-title"></text-label>
+        <text-label id="chapter-limit" class="m-limit"></text-label>
+    </div>
+
+    <div id="app-screen-area"></div>
+
+    <div id="m-menu-backdrop" class="m-menu-backdrop" hidden></div>
+
+    <div id="m-menu" class="m-menu" hidden>
+        <div class="m-menu-head">
+            <text-label id="user-name"></text-label>
+            <push-button id="m-menu-close" class="m-icon">Close</push-button>
+        </div>
+
+        <push-button id="menu-book-list" class="m-menu-item">Book List</push-button>
+
+        <div id="book-menu-wrap">
+            <div class="m-menu-section"><text-label id="menu-book-title"></text-label></div>
+            <push-button id="menu-book-main" class="m-menu-item">Book Main</push-button>
+            <push-button id="menu-chapters" class="m-menu-item">Chapters</push-button>
+            <push-button id="menu-characters" class="m-menu-item">Characters</push-button>
+            <push-button id="menu-locations" class="m-menu-item">Locations</push-button>
+            <push-button id="menu-species" class="m-menu-item">Species</push-button>
+        </div>
+
+        <div id="account-menu-wrap">
+            <div class="m-menu-section">Account</div>
+            <push-button id="menu-account" class="m-menu-item">Account Info</push-button>
+            <push-button id="menu-email-login" class="m-menu-item">Email / Login</push-button>
+        </div>
+
+        <div class="m-menu-section"></div>
+        <push-button id="menu-support" class="m-menu-item">Support</push-button>
+        <push-button id="logout" class="m-menu-item">Logout</push-button>
+
+        <div id="m-admin-note" class="m-menu-note">Users and Book Genre are in BookLion on a computer.</div>
+    </div>
+
+    <popup id="support-popup" height="min(345px, 70vh)" width="94vw">
+        <popup-title>Support Request</popup-title>
+        <popup-body>
+            <div class="m-small" style="margin: 2px 0 12px;">Please report your request here.  An email response will be sent to your registered email address.</div>
+            <div class="m-form">
+                <span class="m-label">Subject</span>
+                <text-input id="support-subject" style="width: 600px;" maxlength="80" required></text-input>
+                <span class="m-label">Details</span>
+                <textbox-input id="support-message" style="width: 600px; height: 140px;" required></textbox-input>
+            </div>
+            <div class="m-popup-buttons">
+                <push-button id="support-cancel" class="m-btn">Cancel</push-button>
+                <push-button id="support-ok" class="m-btn m-btn-primary">Send</push-button>
+            </div>
+        </popup-body>
+    </popup>
+
+</div>

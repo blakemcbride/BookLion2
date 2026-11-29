@@ -1,0 +1,101 @@
+<div>
+
+    <style>
+        .bl-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 6px 12px;
+        }
+
+        .bl-header img {
+            height: 54px;
+        }
+
+        .bl-header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .bl-header .bl-book-title {
+            font-size: 20px;
+            margin-left: 24px;
+        }
+
+        .bl-header .bl-chapter-limit {
+            font-size: 16px;
+        }
+
+        .bl-header .bl-spacer {
+            flex: 1;
+        }
+
+        .bl-menu {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background: FireBrick;
+        }
+
+        #app-screen-area {
+            padding: 14px;
+        }
+    </style>
+
+    <div class="bl-header">
+        <img src="images/smalllion.png" alt="BookLion">
+        <h1>BookLion</h1>
+        <text-label id="book-title" class="bl-book-title"></text-label>
+        <text-label id="chapter-limit" class="bl-chapter-limit"></text-label>
+        <span class="bl-spacer"></span>
+        <text-label id="user-name"></text-label>
+    </div>
+
+    <div class="bl-menu">
+        <span id="admin-menu-wrap">
+            <menu-button id="admin-menu" label="Administrative">
+                <menu-item value="admin/users">Users</menu-item>
+                <menu-item value="admin/genres">Book Genre</menu-item>
+                <menu-item value="account">Account Info</menu-item>
+                <menu-item value="email-login">Email / Login</menu-item>
+            </menu-button>
+        </span>
+        <span id="account-menu-wrap">
+            <menu-button id="account-menu" label="Administrative">
+                <menu-item value="account">Account Info</menu-item>
+                <menu-item value="email-login">Email / Login</menu-item>
+            </menu-button>
+        </span>
+        <push-button id="menu-book-list">Book List</push-button>
+        <span id="book-menu-wrap">
+            <push-button id="menu-book-main">Book Main</push-button>
+            <push-button id="menu-chapters">Chapters</push-button>
+            <push-button id="menu-characters">Characters</push-button>
+            <push-button id="menu-locations">Locations</push-button>
+            <push-button id="menu-species">Species</push-button>
+        </span>
+        <push-button id="menu-support">Support</push-button>
+        <push-button id="logout">Logout</push-button>
+    </div>
+
+    <div id="app-screen-area"></div>
+
+    <popup id="support-popup" height="300px" width="420px">
+        <popup-title>Support Request</popup-title>
+        <popup-body>
+            <div style="margin: 4px 4px 12px;">Please report your request here.  An email response will be sent to your registered email address.</div>
+            <div class="es-form" style="grid-template-columns: 60px max-content;">
+                <span>Subject:</span>
+                <text-input id="support-subject" style="width: 300px;" maxlength="80" required></text-input>
+            </div>
+            <div style="margin: 8px 4px 4px;">Details</div>
+            <textbox-input id="support-message" style="width: 380px; height: 120px; margin: 0 4px;" required></textbox-input>
+            <div class="es-buttons">
+                <push-button id="support-ok">OK</push-button>
+                <push-button id="support-cancel">Cancel</push-button>
+            </div>
+        </popup-body>
+    </popup>
+
+</div>

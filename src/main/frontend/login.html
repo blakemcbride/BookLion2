@@ -1,0 +1,405 @@
+<div class="bl-login">
+
+    <style>
+        .bl-login {
+            --bl-red: #b22222;          /* FireBrick, the menu bar color */
+            --bl-red-dark: #8f1b1b;
+            --bl-ink: #2e2622;
+            --bl-muted: #6b5d52;
+            --bl-line: #e4d8cc;
+            min-height: 100vh;
+            box-sizing: border-box;
+            padding: 40px 20px 24px;
+            background: linear-gradient(180deg, #fdfaf6 0%, #f4ece2 100%);
+            color: var(--bl-ink);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-size: 16px;
+        }
+
+        .bl-login-page {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 360px;
+            grid-template-areas: "brand card" "about card";
+            column-gap: 64px;
+            align-items: center;
+            min-height: calc(100vh - 130px);
+        }
+
+        /* ---- Logo, name and description */
+
+        .bl-brand {
+            grid-area: brand;
+            align-self: end;
+        }
+
+        .bl-brand img {
+            height: 170px;
+            display: block;
+        }
+
+        .bl-brand h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 52px;
+            font-weight: normal;
+            color: var(--bl-red-dark);
+            margin: 8px 0 0;
+            letter-spacing: 0.5px;
+        }
+
+        .bl-brand .bl-tagline {
+            font-family: Georgia, "Times New Roman", serif;
+            font-style: italic;
+            font-size: 21px;
+            color: var(--bl-muted);
+            margin: 2px 0 0;
+        }
+
+        .bl-about {
+            grid-area: about;
+            align-self: start;
+            max-width: 540px;
+        }
+
+        .bl-about p {
+            line-height: 1.6;
+            color: #4a3f38;
+            margin: 18px 0 0;
+        }
+
+        /* ---- Login card */
+
+        .bl-card {
+            grid-area: card;
+            background: white;
+            border: 1px solid var(--bl-line);
+            border-radius: 14px;
+            box-shadow: 0 12px 32px rgba(90, 50, 20, 0.12);
+            padding: 30px 40px 28px;
+        }
+
+        .bl-card h2 {
+            font-size: 22px;
+            margin: 0 0 6px;
+        }
+
+        .bl-card label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 16px 0 6px;
+        }
+
+        .bl-card label .bl-hint {
+            font-weight: normal;
+            color: var(--bl-muted);
+        }
+
+        .bl-login input.bl-field {
+            height: 42px;
+            box-sizing: border-box;
+            padding: 0 12px;
+            border: 1px solid #cdbfb2;
+            border-radius: 8px;
+            font-size: 16px;            /* under 16px an iPhone zooms in on the field */
+            background: white;
+        }
+
+        .bl-login input.bl-field:focus {
+            outline: none;
+            border-color: var(--bl-red);
+            box-shadow: 0 0 0 3px rgba(178, 34, 34, 0.15);
+        }
+
+        .bl-forgot {
+            text-align: right;
+            margin: 8px 0 18px;
+        }
+
+        .bl-login input.bl-btn {
+            width: 280px;
+            height: 44px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .bl-login input.bl-btn-primary {
+            background: var(--bl-red);
+            border: none;
+            color: white;
+        }
+
+        .bl-login input.bl-btn-primary:hover {
+            background: var(--bl-red-dark);
+        }
+
+        .bl-login input.bl-btn-secondary {
+            background: white;
+            border: 1px solid #d6c4b4;
+            color: var(--bl-red-dark);
+        }
+
+        .bl-login input.bl-btn-secondary:hover {
+            background: #fbf2ec;
+        }
+
+        .bl-login input.bl-btn:focus-visible,
+        .bl-login input.bl-link:focus-visible {
+            outline: 3px solid rgba(178, 34, 34, 0.35);
+            outline-offset: 2px;
+        }
+
+        .bl-login input.bl-link {
+            background: none;
+            border: none;
+            padding: 0;
+            color: var(--bl-red);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .bl-login input.bl-link:hover {
+            color: var(--bl-red-dark);
+            text-decoration: underline;
+        }
+
+        .bl-or {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--bl-muted);
+            font-size: 14px;
+            margin: 20px 0;
+        }
+
+        .bl-or::before,
+        .bl-or::after {
+            content: "";
+            flex: 1;
+            border-top: 1px solid var(--bl-line);
+        }
+
+        .bl-new {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid var(--bl-line);
+            text-align: center;
+            font-size: 14px;
+            color: var(--bl-muted);
+        }
+
+        .bl-free {
+            text-align: center;
+            font-size: 14px;
+            color: var(--bl-muted);
+            margin: 28px 0 0;
+        }
+
+        /* ---- Narrow screens: one column, the login card right after the name */
+
+        @media (max-width: 860px) {
+            .bl-login {
+                padding: 24px 16px;
+            }
+            .bl-login-page {
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-areas: "brand" "card" "about";
+                min-height: 0;
+                justify-items: center;
+            }
+            .bl-brand {
+                text-align: center;
+                margin-bottom: 22px;
+            }
+            .bl-brand img {
+                height: 110px;
+                margin: 0 auto;
+            }
+            .bl-brand h1 {
+                font-size: 40px;
+            }
+            .bl-brand .bl-tagline {
+                font-size: 18px;
+            }
+            .bl-card {
+                padding: 24px;
+            }
+            .bl-about {
+                max-width: 330px;
+                margin-top: 10px;
+            }
+        }
+
+        /* ---- Popups */
+
+        .bl-form-grid {
+            display: grid;
+            grid-template-columns: max-content max-content;
+            grid-gap: 10px;
+            align-items: center;
+            margin: 12px 10px;
+        }
+
+        .bl-form-grid > span {
+            text-align: right;
+        }
+
+        .bl-popup-buttons {
+            margin-top: 16px;
+            text-align: right;
+        }
+
+        .bl-popup-buttons push-button,
+        .bl-popup-buttons button {
+            margin-left: 10px;
+        }
+
+        .bl-intro {
+            margin: 0 16px;
+            overflow-y: auto;
+            height: calc(100% - 60px);
+        }
+
+        /* On a phone the popup forms put each label above its field and grow to fit.
+           (Kiss sets the popup body's height inline when it opens; <id>--height is that body.) */
+        @media (max-width: 480px) {
+            .bl-form-grid {
+                grid-template-columns: max-content;
+                grid-gap: 4px;
+            }
+            .bl-form-grid > span {
+                text-align: left;
+                margin-top: 6px;
+            }
+            #new-user-popup--height,
+            #forgot-popup--height {
+                height: auto !important;
+                padding-bottom: 14px;
+            }
+        }
+    </style>
+
+    <div class="bl-login-page">
+
+        <div class="bl-brand">
+            <img src="images/booklion.png" alt="">
+            <h1>BookLion</h1>
+            <p class="bl-tagline">Book Summaries You Can Edit</p>
+        </div>
+
+        <div class="bl-about">
+            <p>Book summaries you can enter yourself, or use summaries entered by others.  Keep
+                track of all those characters.  Be reminded of the plot up to where you left off last week or last month.
+                Keep summaries on books you are reading.</p>
+            <p>Free, user added book summaries that are structured and limited to where you are in
+                the book - no spoilers.  Summaries others add that can help you, and summaries you can create, add to, and
+                change.</p>
+            <p><push-button id="more-information" class="bl-link">More Information</push-button></p>
+        </div>
+
+        <div class="bl-card">
+            <h2>Login</h2>
+            <form autocomplete="on">
+                <label for="username">Login ID <span class="bl-hint">(email address)</span></label>
+                <text-input id="username" class="bl-field" style="width: 280px;" maxlength="80" required autocomplete="username" placeholder="Email Address"></text-input>
+
+                <label for="password">Password</label>
+                <text-input id="password" class="bl-field" style="width: 280px;" password required autocomplete="current-password" placeholder="Password"></text-input>
+
+                <div class="bl-forgot">
+                    <push-button id="forgot-password" class="bl-link">Forgot Password</push-button>
+                </div>
+
+                <push-button id="login" class="bl-btn bl-btn-primary">Login</push-button>
+            </form>
+
+            <div class="bl-or">or</div>
+
+            <push-button id="guest-login" class="bl-btn bl-btn-secondary">Continue as a guest</push-button>
+
+            <div class="bl-new">
+                New to BookLion? &nbsp;<push-button id="new-login" class="bl-link">New Login</push-button>
+            </div>
+        </div>
+
+    </div>
+
+    <p class="bl-free">There is no charge, or credit card needed, for any aspect of BookLion.</p>
+
+    <popup id="intro-popup" height="min(520px, 80vh)" width="min(720px, 94vw)">
+        <popup-title>About BookLion</popup-title>
+        <popup-body>
+            <div class="bl-intro">
+                <p>BookLion is an Internet Web Application for keeping and sharing detailed information about books.  The details provided by BookLion are far more structured and detailed than those provided by other book summaries, or overviews.  There are no charges or credit cards needed to use BookLion.  BookLion mainly solves the following challenges:</p>
+                <ol>
+                    <li>Did you ever read the first six chapters of a book,  put it down for a week or more because of some distraction or other obligation?  When you are finally able to get back to the book, you find you do not remember all of the characters or the plot details anymore.  You may skim backwards, figure you will pick it up as you go, or worse yet, you drop the book altogether.  None of these options give you back what you lost when you temporarily dropped the book.  Starting over is rarely an option.</li>
+                    <br>
+                    <li>When reading a book, it will often have too many characters or locations of which to keep track.  In chapter twelve the author may bring up "Sam" who was last mentioned in chapter three.  Or, perhaps there are 22 characters related in three family groups.  It would also be hard to keep track of six locations and eight characters who travel in two groups to various locations.</li>
+                </ol>
+                <p>These sorts of situations are common and very difficult to track.  We find ourselves glossing over the more minor characters and locations attempting to get the gist of the story.</p>
+                <p>BookLion solves these problems and more!</p>
+                <p>Imagine being able to keep all of the characters, locations, and species (fantasy and science fiction) straight.  You would get more out of books and enjoy them more.  Imagine having the plot detailed for each chapter.  BookLion provides this level of detail.</p>
+                <p>Another big benefit of BookLion is the ability to restrict what BookLion tells you.   You can avoid spoilers.  This works as follows:</p>
+                <p>Imagine you put your book down for two weeks after reading nine chapters.  You know where you stopped because there is a bookmark in the book, but you do not remember all of the details.  You go to BookLion, and see that other people have entered information about that book.  You are able to tell BookLion that you only read up to chapter nine.  BookLion will only give you information up to chapter nine.  All of the characters, locations, and chapter plots that occur after that point will be hidden from you.  You get the full details without spoilers!</p>
+                <p>BookLion keeps detailed information about a book including plot threads by chapter, characters, locations, and species (good for fantasy and science fiction books).  When you add new data about a book, BookLion asks you in what chapter that information was introduced.</p>
+                <p>BookLion provides far greater detail than widely-available book summaries.  This would be an extremely valuable tool for students.</p>
+            </div>
+            <div class="bl-popup-buttons" style="margin-right: 20px;">
+                <push-button id="intro-close">Close</push-button>
+            </div>
+        </popup-body>
+    </popup>
+
+    <popup id="new-user-popup" height="360px" width="min(440px, 94vw)">
+        <popup-title>New User</popup-title>
+        <popup-body>
+            <div style="margin: 8px 10px 0 10px;">There is no charge or credit card needed to use BookLion.  Please enter the
+                information below.  An email with your password will be sent to the email address you provide.</div>
+            <div class="bl-form-grid">
+                <span>First Name:</span>
+                <text-input id="nu-fname" style="width: 220px;" maxlength="20" required></text-input>
+
+                <span>Last Name:</span>
+                <text-input id="nu-lname" style="width: 220px;" maxlength="20" required></text-input>
+
+                <span>Email:</span>
+                <text-input id="nu-email" style="width: 280px;" maxlength="80" required></text-input>
+
+                <span>Birth Date:</span>
+                <date-input id="nu-birth-date"></date-input>
+
+                <span>Sex:</span>
+                <div>
+                    <radio-button group="nu-sex" id="nu-sex-m" value="M">Male</radio-button>
+                    <radio-button group="nu-sex" id="nu-sex-f" value="F">Female</radio-button>
+                    <radio-button group="nu-sex" id="nu-sex-u" value="U">Unspecified</radio-button>
+                </div>
+            </div>
+            <div class="bl-popup-buttons" style="margin-right: 20px;">
+                <push-button id="nu-ok">OK</push-button>
+                <push-button id="nu-cancel">Cancel</push-button>
+            </div>
+        </popup-body>
+    </popup>
+
+    <popup id="forgot-popup" height="210px" width="min(440px, 94vw)">
+        <popup-title>Forgot Password</popup-title>
+        <popup-body>
+            <div style="margin: 8px 10px 0 10px;">Please enter the information below.  An email with a NEW password will be sent
+                to the email address you provide.</div>
+            <div class="bl-form-grid">
+                <span>Email:</span>
+                <text-input id="fp-email" style="width: 280px;" maxlength="80" required></text-input>
+            </div>
+            <div class="bl-popup-buttons" style="margin-right: 20px;">
+                <push-button id="fp-ok">OK</push-button>
+                <push-button id="fp-cancel">Cancel</push-button>
+            </div>
+        </popup-body>
+    </popup>
+
+</div>

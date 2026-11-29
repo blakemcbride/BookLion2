@@ -1,0 +1,108 @@
+<div>
+
+    <style>
+        .au-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .au-toolbar .au-gap {
+            width: 24px;
+        }
+
+        .au-pager {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        #up-popup .es-form {
+            grid-template-columns: 120px max-content;
+        }
+    </style>
+
+    <h2 style="margin-top: 0;">Users</h2>
+
+    <div class="au-toolbar">
+        <push-button id="au-add">Add</push-button>
+        <push-button id="au-edit">Edit</push-button>
+        <push-button id="au-delete">Delete</push-button>
+        <span class="au-gap"></span>
+        <span>Starts with &ndash; Email:</span>
+        <text-input id="au-email" style="width: 170px;" maxlength="80"></text-input>
+        <span>Last name:</span>
+        <text-input id="au-lname" style="width: 110px;" maxlength="20"></text-input>
+        <span>First name:</span>
+        <text-input id="au-fname" style="width: 110px;" maxlength="20"></text-input>
+        <push-button id="au-search">Search</push-button>
+        <push-button id="au-show-all">Show All</push-button>
+    </div>
+
+    <div id="au-grid" style="width: 900px; height: calc(100vh - 300px); min-height: 250px;"></div>
+
+    <div class="au-pager">
+        <push-button id="au-prev">&laquo; Previous</push-button>
+        <text-label id="au-page-info"></text-label>
+        <push-button id="au-next">Next &raquo;</push-button>
+    </div>
+
+    <popup id="up-popup" height="500px" width="480px">
+        <popup-title><text-label id="up-title">User</text-label></popup-title>
+        <popup-body>
+            <div class="es-form">
+                <span>User ID:</span>
+                <text-label id="up-user-id"></text-label>
+
+                <span>Email:</span>
+                <text-input id="up-email" style="width: 260px;" maxlength="80" autocomplete="off" required></text-input>
+
+                <span>Password:</span>
+                <text-input id="up-password" style="width: 160px;" maxlength="35" autocomplete="off"></text-input>
+
+                <span>First Name:</span>
+                <text-input id="up-fname" style="width: 200px;" maxlength="20" required></text-input>
+
+                <span>Last Name:</span>
+                <text-input id="up-lname" style="width: 200px;" maxlength="20" required></text-input>
+
+                <span>Birth Date:</span>
+                <date-input id="up-birth-date" style="width: 120px;"></date-input>
+
+                <span>Sex:</span>
+                <span>
+                    <radio-button group="up-sex" value="M">Male</radio-button>
+                    <radio-button group="up-sex" value="F">Female</radio-button>
+                    <radio-button group="up-sex" value="U">Unspecified</radio-button>
+                </span>
+
+                <span>Administrator:</span>
+                <check-box id="up-admin"></check-box>
+
+                <div id="up-existing" style="display: contents;">
+                    <span>New Email:</span>
+                    <text-input id="up-new-email" style="width: 260px;" maxlength="80" autocomplete="off"></text-input>
+
+                    <span>New Password:</span>
+                    <text-input id="up-new-password" style="width: 160px;" maxlength="35" autocomplete="off"></text-input>
+
+                    <span>Status:</span>
+                    <span>
+                        <radio-button group="up-status" value="A">Active</radio-button>
+                        <radio-button group="up-status" value="D">Deleted</radio-button>
+                        <radio-button group="up-status" value="B">Banned</radio-button>
+                    </span>
+                </div>
+            </div>
+            <text-label id="up-note" style="display: block; margin-top: 10px; font-size: 0.9em;"></text-label>
+            <div class="es-buttons">
+                <push-button id="up-ok">OK</push-button>
+                <push-button id="up-cancel">Cancel</push-button>
+            </div>
+        </popup-body>
+    </popup>
+
+</div>

@@ -1,0 +1,77 @@
+<div>
+
+    <style>
+        .bm-grid {
+            display: grid;
+            grid-template-columns: 110px max-content;
+            grid-gap: 18px 12px;
+            margin: 10px 0 0 2em;
+        }
+
+        .bm-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 4em;
+        }
+
+        .bm-limit {
+            margin-top: 10px;
+            line-height: 1.8;
+        }
+
+        .bm-note {
+            max-width: 50em;
+            margin: 24px 0 0 2em;
+        }
+
+        .bm-description {
+            display: block;
+            width: 50em;
+            min-height: 15em;
+            margin: 6px 0 0 2em;
+            padding: 6px;
+            border: 1px solid #a9a9a9;
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+        }
+    </style>
+
+    <h2 style="margin-top: 0;">Book Main</h2>
+
+    <div class="bm-top">
+        <div class="bm-grid">
+            <span>Book title:</span>
+            <text-label id="bm-title"></text-label>
+
+            <span>Author(s):</span>
+            <text-label id="bm-authors"></text-label>
+
+            <span>Genre:</span>
+            <text-label id="bm-genre"></text-label>
+
+            <span>Year:</span>
+            <text-label id="bm-year"></text-label>
+        </div>
+
+        <!-- Spoiler protection: limit what the other screens show to the chapters read so far. -->
+        <div class="bm-limit">
+            <radio-button group="bm-limit" id="bm-limit-all" value="all" align-vertical>show all chapters</radio-button>
+            <radio-button group="bm-limit" id="bm-limit-some" value="some" align-vertical>only show information up to and including a specific chapter:</radio-button>
+            <drop-down id="bm-chapter" style="width: 300px; margin: 6px 0 0 1.6em;"></drop-down>
+        </div>
+    </div>
+
+    <div style="margin: 18px 0 0 2em;">
+        <push-button id="bm-edit">Edit this information</push-button>
+    </div>
+
+    <div class="bm-note">(Please note that what you see on this page is just generic and very brief information.  Now that
+        you've gone into the book, you can get to the real data by clicking on Chapters, Characters, Locations, or
+        Species above.)</div>
+
+    <div style="margin: 24px 0 0 2em;">Description:</div>
+    <text-label id="bm-description" class="bm-description"></text-label>
+
+    <div id="book-edit-host"></div>
+
+</div>

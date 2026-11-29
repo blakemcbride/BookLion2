@@ -1,0 +1,93 @@
+<div>
+
+    <!-- The add / edit popups for characters, locations and species on a phone, loaded by mobile/Items and mobile/Item. -->
+
+    <popup id="cp-popup" height="min(680px, 74vh)" width="94vw">
+        <popup-title><text-label id="cp-title">Character</text-label></popup-title>
+        <popup-body>
+            <div class="m-form">
+                <span class="m-label">First name</span>
+                <text-input id="cp-fname" style="width: 600px;" maxlength="50"></text-input>
+
+                <span class="m-label">Last name</span>
+                <text-input id="cp-lname" style="width: 600px;" maxlength="60"></text-input>
+
+                <span class="m-label">Suffix</span>
+                <text-input id="cp-suffix" style="width: 90px;" maxlength="5"></text-input>
+
+                <span class="m-label">Nickname</span>
+                <text-input id="cp-nickname" style="width: 600px;" maxlength="20"></text-input>
+
+                <span class="m-label">Sex</span>
+                <div class="m-radios">
+                    <radio-button group="cp-gender" value="M">Male</radio-button>
+                    <radio-button group="cp-gender" value="F">Female</radio-button>
+                    <radio-button group="cp-gender" value="N">None</radio-button>
+                    <radio-button group="cp-gender" value="U">Unspecified</radio-button>
+                </div>
+
+                <span class="m-label">Relevance</span>
+                <div class="m-radios">
+                    <radio-button group="cp-relevance" value="P">Primary</radio-button>
+                    <radio-button group="cp-relevance" value="S">Secondary</radio-button>
+                    <radio-button group="cp-relevance" value="I">Incidental</radio-button>
+                    <radio-button group="cp-relevance" value="U">Unspecified</radio-button>
+                </div>
+
+                <span class="m-label">Affiliation</span>
+                <text-input id="cp-affiliation" style="width: 600px;" maxlength="30"></text-input>
+
+                <span class="m-label">Occupation</span>
+                <text-input id="cp-occupation" style="width: 600px;" maxlength="30"></text-input>
+
+                <span class="m-label">Relationship</span>
+                <text-input id="cp-relationship" style="width: 600px;" maxlength="30"></text-input>
+
+                <span class="m-label">Chapter first appeared in</span>
+                <drop-down id="cp-chapter" style="width: 600px;"></drop-down>
+
+                <span class="m-label">Species</span>
+                <drop-down id="cp-species" style="width: 600px;"></drop-down>
+            </div>
+            <div class="m-popup-buttons">
+                <push-button id="cp-cancel" class="m-btn">Cancel</push-button>
+                <push-button id="cp-ok" class="m-btn m-btn-primary">Save</push-button>
+            </div>
+        </popup-body>
+    </popup>
+
+    <popup id="lp-popup" height="min(250px, 60vh)" width="94vw">
+        <popup-title><text-label id="lp-title">Location</text-label></popup-title>
+        <popup-body>
+            <div class="m-form">
+                <span class="m-label">Location Name</span>
+                <text-input id="lp-name" style="width: 600px;" maxlength="60" required></text-input>
+
+                <span class="m-label">Chapter first appeared in</span>
+                <drop-down id="lp-chapter" style="width: 600px;"></drop-down>
+            </div>
+            <div class="m-popup-buttons">
+                <push-button id="lp-cancel" class="m-btn">Cancel</push-button>
+                <push-button id="lp-ok" class="m-btn m-btn-primary">Save</push-button>
+            </div>
+        </popup-body>
+    </popup>
+
+    <popup id="sp-popup" height="min(250px, 60vh)" width="94vw">
+        <popup-title><text-label id="sp-title">Species</text-label></popup-title>
+        <popup-body>
+            <div class="m-form">
+                <span class="m-label">Species Name</span>
+                <text-input id="sp-name" style="width: 600px;" maxlength="30" required></text-input>
+
+                <span class="m-label">Chapter first appeared in</span>
+                <drop-down id="sp-chapter" style="width: 600px;"></drop-down>
+            </div>
+            <div class="m-popup-buttons">
+                <push-button id="sp-cancel" class="m-btn">Cancel</push-button>
+                <push-button id="sp-ok" class="m-btn m-btn-primary">Save</push-button>
+            </div>
+        </popup-body>
+    </popup>
+
+</div>

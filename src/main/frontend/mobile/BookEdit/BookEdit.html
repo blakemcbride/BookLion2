@@ -1,0 +1,104 @@
+<div>
+
+    <!--
+        The phone layout of the Add / Edit Book popup and its author picker.  It runs the computer
+        version's code (screens/BookEdit/BookEdit.js, loaded by BookEdit.js here), so every id must
+        match screens/BookEdit/BookEdit.html.
+    -->
+
+    <style>
+        .be-author {
+            display: flex;
+            gap: 6px;
+        }
+
+        .be-author input[type=text] {
+            flex: 1;
+            min-width: 0;
+            background-color: #f6f1ea;
+        }
+    </style>
+
+    <popup id="be-popup" height="min(640px, 74vh)" width="94vw">
+        <popup-title><text-label id="be-title">Book</text-label></popup-title>
+        <popup-body>
+            <div class="m-form">
+                <span class="m-label">Book Title</span>
+                <text-input id="be-book-title" style="width: 600px;" maxlength="80" required></text-input>
+
+                <span class="m-label">Genre</span>
+                <drop-down id="be-genre" style="width: 600px;" required></drop-down>
+
+                <span class="m-label">Author 1</span>
+                <div class="be-author">
+                    <text-input id="be-author1"></text-input>
+                    <push-button id="be-select1" class="m-btn m-btn-small">Select</push-button>
+                </div>
+
+                <span class="m-label">Author 2</span>
+                <div class="be-author">
+                    <text-input id="be-author2"></text-input>
+                    <push-button id="be-select2" class="m-btn m-btn-small">Select</push-button>
+                    <push-button id="be-erase2" class="m-btn m-btn-small">Erase</push-button>
+                </div>
+
+                <span class="m-label">Author 3</span>
+                <div class="be-author">
+                    <text-input id="be-author3"></text-input>
+                    <push-button id="be-select3" class="m-btn m-btn-small">Select</push-button>
+                    <push-button id="be-erase3" class="m-btn m-btn-small">Erase</push-button>
+                </div>
+
+                <span class="m-label">Year Published</span>
+                <numeric-input id="be-year" min="0" max="2100" no-comma size="6" style="width: 90px;"></numeric-input>
+
+                <span class="m-label">Book Description</span>
+                <textbox-input id="be-description" maxlength="2000" style="width: 600px; height: 170px;"></textbox-input>
+            </div>
+
+            <div class="m-popup-buttons">
+                <push-button id="be-cancel" class="m-btn">Cancel</push-button>
+                <push-button id="be-ok" class="m-btn m-btn-primary">Save</push-button>
+            </div>
+        </popup-body>
+    </popup>
+
+    <popup id="as-popup" height="min(470px, 74vh)" width="94vw">
+        <popup-title>Author Selection</popup-title>
+        <popup-body>
+            <div class="m-search">
+                <text-input id="as-lname" style="width: 600px;" maxlength="40" placeholder="Last (or only) name"></text-input>
+                <push-button id="as-search" class="m-btn">Search</push-button>
+            </div>
+            <div id="as-grid" style="height: 260px; margin-top: 10px;"></div>
+            <text-label id="as-more" class="m-small m-muted"></text-label>
+            <div class="m-buttons">
+                <push-button id="as-new" class="m-btn m-btn-small">New</push-button>
+                <push-button id="as-edit" class="m-btn m-btn-small">Edit</push-button>
+                <push-button id="as-delete" class="m-btn m-btn-small">Delete</push-button>
+            </div>
+            <div class="m-popup-buttons">
+                <push-button id="as-cancel" class="m-btn">Cancel</push-button>
+                <push-button id="as-select" class="m-btn m-btn-primary">Select</push-button>
+            </div>
+        </popup-body>
+    </popup>
+
+    <popup id="ae-popup" height="min(250px, 60vh)" width="94vw">
+        <popup-title><text-label id="ae-title">Author</text-label></popup-title>
+        <popup-body>
+            <div class="m-form">
+                <span class="m-label">Last (or only) Name</span>
+                <text-input id="ae-lname" style="width: 600px;" maxlength="40" required></text-input>
+
+                <span class="m-label">First Name, Middle</span>
+                <text-input id="ae-fname" style="width: 600px;" maxlength="40"></text-input>
+            </div>
+            <div class="m-popup-buttons">
+                <push-button id="ae-cancel" class="m-btn">Cancel</push-button>
+                <push-button id="ae-ok" class="m-btn m-btn-primary">Save</push-button>
+            </div>
+        </popup-body>
+    </popup>
+
+</div>

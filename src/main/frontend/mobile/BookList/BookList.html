@@ -1,0 +1,34 @@
+<div>
+
+    <div class="m-title-row">
+        <h2>Books</h2>
+        <push-button id="bl-add" class="m-btn m-btn-primary m-btn-small">Add Book</push-button>
+    </div>
+
+    <div class="m-search">
+        <text-input id="bl-search" style="width: 600px;" maxlength="80" placeholder="Title starts with"></text-input>
+        <push-button id="bl-search-btn" class="m-btn">Search</push-button>
+    </div>
+
+    <div class="m-title-row" style="margin: 10px 0 8px;">
+        <span>
+            <span class="m-small m-muted">Sort by&nbsp;</span>
+            <drop-down id="bl-sort" style="width: 120px;"></drop-down>
+        </span>
+        <push-button id="bl-show-all" class="m-link">Show All</push-button>
+    </div>
+
+    <div id="bl-list" class="m-list"></div>
+
+    <div id="bl-pager" class="m-pager">
+        <push-button id="bl-prev" class="m-btn m-btn-small">&lsaquo; Previous</push-button>
+        <text-label id="bl-page-info" class="m-small m-muted"></text-label>
+        <push-button id="bl-next" class="m-btn m-btn-small">Next &rsaquo;</push-button>
+    </div>
+    <div class="m-small m-muted" style="margin-top: 10px; text-align: center;">
+        <text-label id="bl-count"></text-label>
+    </div>
+
+    <div id="book-edit-host"></div>
+
+</div>

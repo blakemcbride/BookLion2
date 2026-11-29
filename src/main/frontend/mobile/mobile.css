@@ -1,0 +1,442 @@
+/*
+ * The phone screens (mobile/).  Loaded only on a phone (see BookLion.phone()).  Everything is
+ * inside the phone shell's .m-app, so none of it reaches the computer screens, except the
+ * message boxes at the end, which Kiss adds outside it.
+ */
+
+.m-app {
+    --m-red: #b22222;           /* FireBrick, as on the computer screens */
+    --m-red-dark: #8f1b1b;
+    --m-ink: #2e2622;
+    --m-muted: #6b5d52;
+    --m-line: #e4d8cc;
+    --m-field: #cdbfb2;
+    --m-bg: #faf6f0;
+    min-height: 100vh;
+    background: var(--m-bg);
+    color: var(--m-ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.m-app h2 {
+    font-size: 22px;
+    line-height: 1.25;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ---- Header, book bar and menu (mobile/Shell) */
+
+.m-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px 6px 12px;
+    background: white;
+    border-bottom: 1px solid var(--m-line);
+}
+
+.m-header img {
+    height: 38px;
+}
+
+.m-header .m-brand {
+    flex: 1;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 23px;
+    color: var(--m-red-dark);
+}
+
+.m-book-bar {
+    background: var(--m-red);
+    color: white;
+    padding: 7px 12px;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.m-book-bar .m-limit {
+    opacity: 0.85;
+}
+
+#app-screen-area {
+    padding: 14px 12px 40px;
+}
+
+.m-menu-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.m-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 61;
+    width: min(300px, 86vw);
+    box-sizing: border-box;
+    overflow-y: auto;
+    padding: 10px 0 24px;
+    background: white;
+    box-shadow: -6px 0 24px rgba(0, 0, 0, 0.18);
+}
+
+.m-menu-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 8px 10px 18px;
+    border-bottom: 1px solid var(--m-line);
+    color: var(--m-muted);
+    font-size: 15px;
+}
+
+.m-menu-section {
+    padding: 14px 18px 4px;
+    font-size: 13px;
+    color: var(--m-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    overflow-wrap: anywhere;
+}
+
+.m-app input.m-menu-item {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: 0 18px;
+    border: none;
+    background: none;
+    color: var(--m-ink);
+    font-size: 17px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.m-app input.m-menu-item:active {
+    background: #fbf2ec;
+}
+
+.m-menu-note {
+    padding: 16px 18px 0;
+    font-size: 14px;
+    color: var(--m-muted);
+}
+
+/* ---- Buttons (push-button renders an <input type="button">; the class is passed through) */
+
+.m-app input.m-btn {
+    height: 44px;
+    padding: 0 16px;
+    border: 1px solid #d6c4b4;
+    border-radius: 8px;
+    background: white;
+    color: var(--m-red-dark);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.m-app input.m-btn-primary {
+    border-color: var(--m-red);
+    background: var(--m-red);
+    color: white;
+}
+
+.m-app input.m-btn:disabled {
+    opacity: 0.4;
+}
+
+.m-app input.m-btn-small {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 15px;
+}
+
+.m-app input.m-link,
+.m-app button.m-link {
+    height: auto;
+    padding: 6px 0;
+    border: none;
+    background: none;
+    color: var(--m-red);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.m-app input.m-icon {
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #d6c4b4;
+    border-radius: 8px;
+    background: white;
+    color: var(--m-ink);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.m-app input:focus-visible,
+.m-app button:focus-visible {
+    outline: 3px solid rgba(178, 34, 34, 0.35);
+    outline-offset: 2px;
+}
+
+/* ---- Fields.  Under 16px an iPhone zooms in on a field when it is tapped. */
+
+.m-app input[type=text],
+.m-app input[type=password],
+.m-app select,
+.m-app textarea {
+    box-sizing: border-box;
+    max-width: 100%;
+    border: 1px solid var(--m-field);
+    border-radius: 8px;
+    background-color: white;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+.m-app input[type=text],
+.m-app input[type=password] {
+    height: 42px;
+    padding: 0 10px;
+}
+
+.m-app select {
+    height: 42px;
+    padding: 0 6px;
+}
+
+.m-app textarea {
+    padding: 10px;
+    line-height: 1.45;
+}
+
+.m-app input[type=text]:focus,
+.m-app input[type=password]:focus,
+.m-app select:focus,
+.m-app textarea:focus {
+    outline: none;
+    border-color: var(--m-red);
+    box-shadow: 0 0 0 3px rgba(178, 34, 34, 0.15);
+}
+
+.m-app input[type=radio] {
+    accent-color: var(--m-red);
+    width: 18px;
+    height: 18px;
+    vertical-align: -3px;
+}
+
+/* A form: each label above its field. */
+.m-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.m-form .m-label {
+    margin: 12px 0 5px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.m-form .m-label:first-child {
+    margin-top: 0;
+}
+
+.m-radios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+}
+
+/* ---- Page layout */
+
+.m-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.m-back {
+    margin: -4px 0 6px;
+}
+
+.m-section {
+    margin-top: 22px;
+}
+
+.m-section-title {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--m-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.m-card {
+    padding: 14px;
+    background: white;
+    border: 1px solid var(--m-line);
+    border-radius: 10px;
+}
+
+.m-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+.m-muted {
+    color: var(--m-muted);
+}
+
+.m-small {
+    font-size: 14px;
+}
+
+.m-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.m-search {
+    display: flex;
+    gap: 8px;
+}
+
+.m-search input[type=text] {
+    flex: 1;
+    min-width: 0;
+}
+
+.m-pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* ---- Tappable lists (Mobile.list) */
+
+.m-list {
+    background: white;
+    border: 1px solid var(--m-line);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.m-row {
+    position: relative;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 34px 12px 14px;
+    border: none;
+    border-bottom: 1px solid var(--m-line);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.m-row:last-child {
+    border-bottom: none;
+}
+
+.m-row:active {
+    background: #fbf2ec;
+}
+
+.m-row::after {
+    content: "\203A";
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-52%);
+    color: #b9a99a;
+    font-size: 24px;
+}
+
+.m-row-title {
+    display: block;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.m-row-sub {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    color: var(--m-muted);
+    overflow-wrap: anywhere;
+}
+
+.m-empty {
+    padding: 18px 14px;
+    color: var(--m-muted);
+    text-align: center;
+}
+
+/* ---- Notes (mobile/Item) */
+
+.m-note {
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    background: white;
+    border: 1px solid var(--m-line);
+    border-radius: 10px;
+}
+
+.m-note-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 4px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* ---- Popups.  The body scrolls when its content is taller than the screen allows. */
+
+.m-app .kiss-popup-header {
+    padding: 10px 12px;
+    font-size: 15px;
+}
+
+.m-app .kiss-popup-body {
+    overflow-y: auto;
+}
+
+.m-popup-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+/* Kiss's message, yes/no and wait boxes are 400px wide; fit them to the phone.  (Kiss means to,
+   but measures the box while it is hidden, so it never does.) */
+.kiss-msg-modal-content,
+.kiss-wmsg-modal-content {
+    max-width: calc(100vw - 20px);
+}

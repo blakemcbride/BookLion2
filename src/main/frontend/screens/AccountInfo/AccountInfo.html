@@ -1,0 +1,62 @@
+<div>
+
+    <style>
+        .ai-grid {
+            display: grid;
+            grid-template-columns: 180px max-content;
+            grid-gap: 10px;
+            align-items: center;
+            margin-top: 16px;
+        }
+
+        .ai-grid .ai-label {
+            text-align: right;
+        }
+
+        .ai-grid .ai-note {
+            grid-column: 1 / span 2;
+            margin-top: 14px;
+        }
+    </style>
+
+    <h2>Account Info</h2>
+
+    <form id="ai-form" autocomplete="on">
+        <div class="ai-grid">
+            <span class="ai-label">First name:</span>
+            <text-input id="ai-fname" style="width: 220px;" maxlength="20" required></text-input>
+
+            <span class="ai-label">Last name:</span>
+            <text-input id="ai-lname" style="width: 220px;" maxlength="20" required></text-input>
+
+            <span class="ai-label">Email (login):</span>
+            <text-label id="ai-email"></text-label>
+
+            <span class="ai-label">Birth Date:</span>
+            <date-input id="ai-birth-date" style="width: 120px;"></date-input>
+
+            <span class="ai-label">Sex:</span>
+            <div>
+                <radio-button group="ai-sex" id="ai-sex-m" value="M">Male</radio-button>
+                <radio-button group="ai-sex" id="ai-sex-f" value="F">Female</radio-button>
+                <radio-button group="ai-sex" id="ai-sex-u" value="U">Unspecified</radio-button>
+            </div>
+
+            <div class="ai-note">Only enter password information below if you wish to change your password.</div>
+
+            <span class="ai-label">Old password:</span>
+            <text-input id="ai-old-password" style="width: 220px;" password autocomplete="current-password"></text-input>
+
+            <span class="ai-label">New password:</span>
+            <text-input id="ai-new-password1" style="width: 220px;" password autocomplete="new-password"></text-input>
+
+            <span class="ai-label">New password (re-enter):</span>
+            <text-input id="ai-new-password2" style="width: 220px;" password autocomplete="new-password"></text-input>
+        </div>
+    </form>
+
+    <div style="margin-top: 24px;">
+        <push-button id="ai-save">Save Changes</push-button>
+    </div>
+
+</div>

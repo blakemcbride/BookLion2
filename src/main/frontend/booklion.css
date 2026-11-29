@@ -1,0 +1,84 @@
+/*
+ * BookLion styles shared by several screens.
+ */
+
+/* The Characters, Locations and Species screens (entityScreen.js): list left, notes right. */
+
+.es-layout {
+    display: flex;
+    gap: 24px;
+    height: calc(100vh - 250px);
+    min-height: 300px;
+}
+
+.es-left {
+    display: flex;
+    flex-direction: column;
+    width: 45%;
+}
+
+.es-right {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.es-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-height: 34px;
+    margin-bottom: 8px;
+}
+
+.es-toolbar h3 {
+    margin: 0 12px 0 0;
+}
+
+#es-note-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#es-grid {
+    flex: 1;
+}
+
+.es-detail {
+    margin: 0 0 8px 2em;
+    line-height: 1.5;
+}
+
+#es-note {
+    flex: 1;
+    box-sizing: border-box;
+    padding: 15px;
+    white-space: pre-wrap;
+    resize: none;
+    font-family: inherit;
+    font-size: inherit;
+}
+
+/* gray while read-only, as in GWT (the textbox sets an inline white background) */
+#es-note[readonly] {
+    background-color: #eee !important;
+}
+
+/* add / edit popups */
+
+.es-form {
+    display: grid;
+    grid-template-columns: 170px max-content;
+    grid-gap: 10px 8px;
+    align-items: center;
+    margin: 6px 4px;
+}
+
+.es-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 14px;
+}

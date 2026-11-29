@@ -1,0 +1,50 @@
+<div>
+
+    <!-- The common layout (ids es-*) is driven by entityScreen.js; styles are in booklion.css. -->
+    <div class="es-layout">
+
+        <div class="es-left">
+            <div class="es-toolbar">
+                <h3>Species</h3>
+                <push-button id="es-add">Add Species</push-button>
+                <push-button id="es-edit">Edit Species</push-button>
+                <push-button id="es-delete">Delete Species</push-button>
+            </div>
+            <div id="es-grid"></div>
+            <text-label id="es-limit-note" style="margin-top: 6px;"></text-label>
+        </div>
+
+        <div class="es-right">
+            <div class="es-toolbar">
+                <span id="es-note-tools">
+                    <drop-down id="es-chapter" style="width: 250px;"></drop-down>
+                    <push-button id="es-prev">Previous</push-button>
+                    <push-button id="es-next">Next</push-button>
+                </span>
+                <push-button id="es-note-edit">Edit</push-button>
+                <push-button id="es-note-save">Save</push-button>
+                <push-button id="es-note-undo">Undo</push-button>
+            </div>
+            <textbox-input id="es-note"></textbox-input>
+        </div>
+
+    </div>
+
+    <popup id="sp-popup" height="150px" width="440px">
+        <popup-title><text-label id="sp-title">Species</text-label></popup-title>
+        <popup-body>
+            <div class="es-form">
+                <span>Species Name:</span>
+                <text-input id="sp-name" style="width: 230px;" maxlength="30" required></text-input>
+
+                <span>Chapter first appeared in:</span>
+                <drop-down id="sp-chapter" style="width: 230px;"></drop-down>
+            </div>
+            <div class="es-buttons">
+                <push-button id="sp-ok">OK</push-button>
+                <push-button id="sp-cancel">Cancel</push-button>
+            </div>
+        </popup-body>
+    </popup>
+
+</div>

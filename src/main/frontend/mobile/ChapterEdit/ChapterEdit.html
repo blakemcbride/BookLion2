@@ -1,0 +1,22 @@
+<div>
+
+    <!-- The Add / Edit Chapter popup on a phone, loaded by mobile/Chapters and mobile/Chapter. -->
+
+    <popup id="ch-popup" height="min(250px, 60vh)" width="94vw">
+        <popup-title><text-label id="ch-popup-title">Chapter</text-label></popup-title>
+        <popup-body>
+            <div class="m-form">
+                <span class="m-label">Chapter Designation</span>
+                <text-input id="ch-designation" style="width: 160px;" maxlength="20" required></text-input>
+
+                <span class="m-label">Chapter Title</span>
+                <text-input id="ch-name" style="width: 600px;" maxlength="80"></text-input>
+            </div>
+            <div class="m-popup-buttons">
+                <push-button id="ch-cancel" class="m-btn">Cancel</push-button>
+                <push-button id="ch-ok" class="m-btn m-btn-primary">Save</push-button>
+            </div>
+        </popup-body>
+    </popup>
+
+</div>

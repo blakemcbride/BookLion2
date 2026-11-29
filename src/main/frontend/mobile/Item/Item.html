@@ -1,0 +1,43 @@
+<div>
+
+    <!-- One character, location or species on a phone (the kind comes from the route). -->
+
+    <div class="m-back"><push-button id="id-back" class="m-link">&lsaquo; Back</push-button></div>
+
+    <h2><text-label id="id-name"></text-label></h2>
+    <div id="id-details" class="m-small" style="margin-top: 6px; line-height: 1.6;"></div>
+
+    <div class="m-section">
+        <div class="m-section-title">Notes</div>
+
+        <div id="id-notes-view">
+            <div id="id-notes"></div>
+
+            <div class="m-card" style="margin-top: 4px;">
+                <div class="m-small" style="font-weight: 600; margin-bottom: 6px;">Add a note for chapter</div>
+                <div class="m-search">
+                    <drop-down id="id-note-chapter" style="width: 600px;"></drop-down>
+                    <push-button id="id-note-add" class="m-btn">Add Note</push-button>
+                </div>
+            </div>
+        </div>
+
+        <div id="id-editor" class="m-card" hidden>
+            <div class="m-note-head"><text-label id="id-editor-chapter"></text-label></div>
+            <textbox-input id="id-editor-text" style="width: 900px; height: 40vh; margin-top: 6px;"></textbox-input>
+            <div class="m-small m-muted" style="margin-top: 4px;">Saving an empty note deletes it.</div>
+            <div class="m-popup-buttons" style="margin-top: 10px;">
+                <push-button id="id-editor-cancel" class="m-btn">Cancel</push-button>
+                <push-button id="id-editor-save" class="m-btn m-btn-primary">Save Note</push-button>
+            </div>
+        </div>
+    </div>
+
+    <div class="m-buttons" style="margin-top: 26px;">
+        <push-button id="id-edit" class="m-btn">Edit</push-button>
+        <push-button id="id-delete" class="m-btn">Delete</push-button>
+    </div>
+
+    <div id="item-edit-host"></div>
+
+</div>

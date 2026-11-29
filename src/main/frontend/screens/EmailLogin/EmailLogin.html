@@ -1,0 +1,54 @@
+<div>
+
+    <style>
+        .el-grid {
+            display: grid;
+            grid-template-columns: 240px max-content;
+            grid-gap: 10px;
+            align-items: center;
+            margin-top: 16px;
+        }
+
+        .el-grid .el-label {
+            text-align: right;
+        }
+
+        .el-text {
+            max-width: 700px;
+        }
+    </style>
+
+    <h2>Email / Login</h2>
+
+    <div class="el-text">
+        <p>In BookLion, your email address and your login ID are the same.  In order to change your email address you
+            must first enter your old (current) password and the new email address.</p>
+        <p>BookLion will send an email to the new email address with a NEW machine generated password that will work
+            with your new address.</p>
+        <p>Once you successfully login with your new email address and the machine generated password, you can then
+            change your password to anything you like.</p>
+        <p>Your original email address and password will continue to work until the new email address has been
+            activated.</p>
+    </div>
+
+    <form id="el-form" autocomplete="on">
+        <div class="el-grid">
+            <span class="el-label">Old Email / Login:</span>
+            <text-label id="el-old-email"></text-label>
+
+            <span class="el-label">Old Password:</span>
+            <text-input id="el-old-password" style="width: 220px;" password autocomplete="current-password" required></text-input>
+
+            <span class="el-label">New Email / Login:</span>
+            <text-input id="el-new-email1" style="width: 280px;" maxlength="80" required></text-input>
+
+            <span class="el-label">New Email / Login (re-enter):</span>
+            <text-input id="el-new-email2" style="width: 280px;" maxlength="80" required></text-input>
+        </div>
+    </form>
+
+    <div style="margin-top: 24px;">
+        <push-button id="el-save">Save Changes</push-button>
+    </div>
+
+</div>

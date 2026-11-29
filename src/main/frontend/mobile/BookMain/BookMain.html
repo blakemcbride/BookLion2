@@ -1,0 +1,63 @@
+<div>
+
+    <style>
+        .bm-title {
+            display: block;
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.25;
+            overflow-wrap: anywhere;
+        }
+
+        .bm-nav {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .m-app input.bm-nav-btn {
+            width: 100%;
+            height: 52px;
+        }
+
+        .bm-limit-card label {
+            line-height: 2;
+        }
+    </style>
+
+    <text-label id="bm-title" class="bm-title"></text-label>
+    <div class="m-muted" style="margin-top: 4px;"><text-label id="bm-authors"></text-label></div>
+    <div class="m-muted m-small" style="margin-top: 2px;"><text-label id="bm-genre-year"></text-label></div>
+
+    <div class="bm-nav">
+        <push-button id="bm-chapters" class="m-btn bm-nav-btn">Chapters</push-button>
+        <push-button id="bm-characters" class="m-btn bm-nav-btn">Characters</push-button>
+        <push-button id="bm-locations" class="m-btn bm-nav-btn">Locations</push-button>
+        <push-button id="bm-species" class="m-btn bm-nav-btn">Species</push-button>
+    </div>
+
+    <!-- Spoiler protection: limit what the other screens show to the chapters read so far. -->
+    <div class="m-section">
+        <div class="m-section-title">Chapter limit</div>
+        <div class="m-card bm-limit-card">
+            <div class="m-small m-muted" style="margin-bottom: 6px;">To avoid spoilers, show only what is known up to where you are in the book.</div>
+            <radio-button group="bm-limit" id="bm-limit-all" value="all" align-vertical>Show all chapters</radio-button>
+            <radio-button group="bm-limit" id="bm-limit-some" value="some" align-vertical>Only up to and including chapter:</radio-button>
+            <drop-down id="bm-chapter" style="width: 600px; margin-top: 6px;"></drop-down>
+        </div>
+    </div>
+
+    <div class="m-section">
+        <div class="m-section-title">Description</div>
+        <div class="m-card"><text-label id="bm-description" class="m-text" style="display: block;"></text-label></div>
+    </div>
+
+    <div class="m-buttons">
+        <push-button id="bm-edit" class="m-btn">Edit Book</push-button>
+        <push-button id="bm-delete" class="m-btn">Delete Book</push-button>
+    </div>
+
+    <div id="book-edit-host"></div>
+
+</div>
