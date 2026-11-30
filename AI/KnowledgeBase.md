@@ -414,6 +414,35 @@ advisory — a server that will not answer never prevents startup.
   ```
 - These values come from `application.ini` configuration
 
+### PostgreSQL Password File (`~/.pgpass`)
+
+When `DatabaseType` is PostgreSQL (case-insensitive), `MainServlet.makeDatabaseConnection()` obtains host, port,
+database, user and password from `org.kissweb.database.DbConnectionSettings.resolve(type, host, port, database, user, password)`,
+which consults the libpq password file (`org.kissweb.database.PgPassFile`). Every other type is returned exactly as
+stated and the file is never read. `getEnvironment("Database*")` still returns only what application.ini states.
+
+- **File**: env `PGPASSFILE`, else `~/.pgpass` (JVM user's home) on Unix, `%APPDATA%\postgresql\pgpass.conf` on Windows.
+  Lines `host:port:database:user:password`; `#` comments, blank and malformed lines skipped; a lone `*` in any of the
+  first four fields matches anything (`\*` is literal); `\:` and `\\` are escapes everywhere; the password is the rest
+  of the line. Matching is exact, case-sensitive. On POSIX a file with group/other permissions is ignored with one WARN
+  per file per JVM. Missing/unreadable file is a silent no-match. Passwords are never logged.
+- **Known elements** are those application.ini states (blank/absent = unknown; no default is applied before matching).
+  **Candidates** are lines consistent with every known element. All four known: first candidate wins (libpq). Otherwise:
+  candidates identical on every unknown element (a `*` and a literal differ) -> first wins; else the unique candidate with
+  the most literal fields; else ambiguous: one WARN, nothing taken from the file.
+- Unknown elements are filled from the chosen line's literal fields only; then host defaults to `localhost`, port to 5432.
+  A database or user still missing (or a non-numeric port) logs one ERROR and throws `DbConnectionSettings.IncompleteException`
+  (an `SQLException`), which `makeDatabaseConnection()`'s callers already treat as a failed database configuration (FATAL banner,
+  deployment aborted). A PostgreSQL type with a blank `DatabaseName` that the file cannot supply still means "no database",
+  as without the file.
+- **Password order**: the chosen line's non-blank password wins; `DatabasePassword` is used only when the file supplies none;
+  blank with everything else present is allowed. Consequence: a server whose application-server user has a matching
+  `~/.pgpass` entry connects with that entry's password, not application.ini's. (application.ini may ship inside the WAR and
+  be replaced by every update; the file is the administrator's own.)
+- A password/user taken from the file is URL-encoded in the JDBC URL (`urlUser()`/`urlPassword()`); values from
+  application.ini are used verbatim as before.
+- Test seam: `PgPassFile.fileOverride` (package-private). Tests: `src/test/core/org/kissweb/database/`.
+
 Note: The `bld` script automatically compiles:
 1. Core framework files (`src/main/core/`)
 2. Precompiled utilities (`src/main/precompiled/`)
@@ -687,6 +716,20 @@ expected value. `PasswordHash` uses it internally for hash verification.
 `org.kissweb.RandomUtil` provides `randomBytes(int n)` and `randomAlphaNumeric(int len)` backed by one
 shared `SecureRandom` instance, so new code needing random key material or tokens has one obvious place
 to get it rather than instantiating another `SecureRandom`.
+
+### Sanitizing Untrusted HTML (`org.kissweb.HtmlSanitizer`)
+
+`HtmlSanitizer.clean(String)` is an allow-list HTML cleaner for rich text entered by one user and shown to
+others (`innerHTML`-safe; `null` -> `""`). Output is rebuilt from the allow-list (a, b, strong, i, em, u, p,
+br, ul, ol, li, h1-h4, span, div, blockquote, hr, small, sub, sup, table, thead, tbody, tr, th, td): every
+attribute is dropped except a link's `href` (http, https or mailto only, checked after removing whitespace and
+control characters; the link gets `target="_blank" rel="noopener noreferrer"`) and one/two-digit
+`colspan`/`rowspan` on th/td. script, style, iframe, object, embed, form, textarea, select, button, noscript,
+template, svg and math are dropped with their content; other unknown tags are dropped but their text is
+kept; comments/doctype/processing instructions are dropped; stray `<` and `>` are escaped; entities pass
+through. `HtmlSanitizer.text(String)` returns the visible plain text of the cleaned HTML (not HTML; never for
+`innerHTML`). Use it server-side before storing or sending user-entered HTML; no Kiss front-end counterpart.
+Tests: `HtmlSanitizerTest`. Book: Utility Classes chapter, section HtmlSanitizer.
 
 ### Reading CSV Columns by Header Name (`org.kissweb.DelimitedFileReader`)
 

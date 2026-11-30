@@ -9,6 +9,11 @@ DatabaseName = booklion
 DatabaseUser = postgres
 DatabasePassword = ""
 
+# Anything left blank above (host, port, name, user) and the password may be supplied
+# by the PostgreSQL password file (~/.pgpass of the user running Tomcat; PGPASSFILE
+# overrides it).  A matching line's password wins over DatabasePassword, so a server
+# can keep its own password out of this file, which every new WAR replaces.
+
 # Used to set additional database connection parameters to the connection string
 # DatabaseConnectionParameters =
 

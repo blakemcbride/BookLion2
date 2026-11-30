@@ -83,7 +83,7 @@ Not committed (`.gitignore`); `application.ini.example` is the same file with th
 
 | Key | Use |
 |---|---|
-| `DatabaseType`, `DatabaseHost`, `DatabasePort`, `DatabaseName`, `DatabaseUser`, `DatabasePassword` | PostgreSQL `booklion` |
+| `DatabaseType`, `DatabaseHost`, `DatabasePort`, `DatabaseName`, `DatabaseUser`, `DatabasePassword` | PostgreSQL `booklion`. A matching line in `~/.pgpass` of the user running Tomcat supplies whatever is blank, and its password wins over `DatabasePassword` (see "PostgreSQL Password File" in `AI/KnowledgeBase.md`), so a server's database password can stay out of the WAR |
 | `MaxWorkerThreads` (30), `UserInactiveSeconds` (3600) | Kiss; the pool can reach `MaxWorkerThreads + 5`, see `DatabaseMaxPoolSize` if the database server is shared |
 | `PasswordPepper` | Secret; must match production exactly |
 | `EmailEnabled` | `false` in development: emails are written to `tomcat/logs/catalina.out` instead of sent |
@@ -107,4 +107,5 @@ Found during the port. They belong in Kiss (code or `AI/KnowledgeBase.md`), whic
 - `menu-button` has no way to remove an item.
 - `MainServlet.getEnvironment` returns `Object`, not `String`.
 - `Utils.showMessage`, `yesNo` and `waitMessage` mean to narrow their 400px box on a small screen, but measure it while it is hidden (width 0), so they never do; on a phone under 420px wide it runs off the edge. `mobile/mobile.css` caps it with `max-width`.
+- `PgPassFile` and `DbConnectionSettings` log their warnings (password file ignored for loose permissions; ambiguous file) at WARN, but the shipped `log4j2.xml` has the root logger at `error` and only `MainServlet` raises its own level, so in a running application those warnings never reach `catalina.out`. Seen here: a 0644 password file was ignored silently.
 - A failed login returns `_ErrorCode` 2, which `Server.call` treats as an expired session: after the "Invalid login." message it logs out and reloads the page, so the login form loses the email the user typed. A failed login should be an ordinary error.
