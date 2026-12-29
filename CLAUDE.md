@@ -11,9 +11,11 @@ difference from the GWT behavior). `AI/ApplicationDetails.md` describes the appl
 
 ## Rules
 
-- `src/main/core/`, `src/main/frontend/kiss/`, `src/main/frontend/lib/` and `AI/KnowledgeBase.md`
-  are copies of `/home/blake/GitHub.blakemcbride/Kiss`. Never edit them. Kiss problems found here
-  are listed at the end of `AI/ApplicationDetails.md`.
+- Kiss is `libs/Kiss.jar`; its source is in `/home/blake/GitHub.blakemcbride/Kiss`.
+  `src/main/frontend/kiss/`, Kiss's files in `src/main/frontend/lib/` and `AI/KnowledgeBase.md` are
+  unpacked from it by `bld` and are not in git (after a fresh clone run `./bld libs`). Never edit
+  them. To upgrade Kiss, run `./upgrade-kiss <this directory>` in the Kiss clone. Kiss problems
+  found here are listed at the end of `AI/ApplicationDetails.md`.
 - The PostgreSQL schema (`schema/booklion.sql`) must not change; it is shared with production.
 - Backend services are Groovy in `src/main/backend/services/`; shared Java helpers go in
   `src/main/precompiled/com/booklion/`. Every write method starts with `Access.requireEditor`,

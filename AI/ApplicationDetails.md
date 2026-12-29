@@ -1,6 +1,6 @@
 # BookLion: application details
 
-BookLion-specific notes. Generic Kiss framework knowledge is in `AI/KnowledgeBase.md`, which is a copy of the framework's file and is never edited here.
+BookLion-specific notes. Generic Kiss framework knowledge is in `AI/KnowledgeBase.md`, which `bld` unpacks from `libs/Kiss.jar` and is never edited here.
 
 ## What it is
 
